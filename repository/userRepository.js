@@ -12,9 +12,9 @@ async function createUser(userName, userAge, userCity){
 } 
 
 async function updateUser(userId,userName,userAge,userCity){
-    const sql = 'UPDATE usuarios set nome = ?, idade = ?, cidade = ? WHERE id = ?';
+    const sql = 'UPDATE usuarios set nome = (?), idade = (?), cidade = (?) WHERE id = (?)';
 
-    const [resultado] = await db.query(sql [userName, userAge, userCity, userId]);
+    const [resultado] = await db.query(sql, [userName, userAge, userCity, userId]);
 
     return resultado.affectedRows;
 }
