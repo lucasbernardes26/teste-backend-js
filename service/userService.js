@@ -20,17 +20,17 @@ async function addUser(userData){
 }
 
 async function modifyUser(userId, userData){
-    if(!id){
+    if(!userId){
         throw new Error(console.log('O ID do utilizador é obrigatório para atualização'))
     }
-    if(!userData.nome || userData.idade){
+    if(!userData.name || !userData.age){
         throw new Error(console.log('Os campos nome e idade são obrigatórios!'))
     }
     const linhasAfetadas = await userRepository.updateUser(
-        id, 
-        dadosUsuario.nome, 
-        dadosUsuario.idade, 
-        dadosUsuario.cidade
+        userId,
+        userData.name,
+        userData.age,
+        userData.city
     );
 
     if (linhasAfetadas === 0) {
