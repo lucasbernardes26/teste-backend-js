@@ -1,4 +1,4 @@
-const db = require('./db')
+const db = require('../service/db')
 
 async function searchUsers(){
     const [linhas] = await db.query('SELECT * FROM usuarios');
